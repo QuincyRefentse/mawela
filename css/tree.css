@@ -1,0 +1,78 @@
+/* =========================================================
+   Lineage Tree Visualization Styles
+   ========================================================= */
+
+.tree-container {
+  position: relative;
+  padding: 20px 0 10px;
+  background: var(--warm-cream);
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--light-border);
+}
+
+.tree-svg {
+  display: block;
+  min-width: 500px;
+  width: 100%;
+  height: auto;
+}
+
+.tree-svg .ring {
+  fill: none;
+  stroke: #E5D9C8;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
+}
+
+.tree-svg .connector {
+  fill: none;
+  stroke: var(--rust-orange);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.tree-node {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+}
+
+.tree-node circle {
+  transition: stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+.tree-node:hover circle {
+  stroke-width: 4;
+  filter: drop-shadow(0 4px 8px rgba(197, 90, 46, 0.45));
+}
+
+.tree-node:focus { outline: none; }
+.tree-node:focus-visible circle { stroke: var(--deep-forest); stroke-width: 4; }
+
+.node-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--soft-charcoal);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.node-label--strong { font-weight: 700; }
+
+.common-ancestor-pulse {
+  animation: pulseGlow 2.2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 2px rgba(197, 90, 46, 0.2)); }
+  100% { filter: drop-shadow(0 0 12px rgba(197, 90, 46, 0.7)); }
+}
+
+/* Custom scrollbar */
+.tree-container::-webkit-scrollbar { height: 6px; }
+.tree-container::-webkit-scrollbar-track { background: var(--parchment); border-radius: 10px; }
+.tree-container::-webkit-scrollbar-thumb { background: var(--wood-brown); border-radius: 10px; }

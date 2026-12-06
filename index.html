@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="The Mawela Digital Tapestry — A mobile-first heritage and reunion portal for the Mawela family." />
+  <meta name="theme-color" content="#0C2F1F" />
+
+  <title>The Mawela Digital Tapestry</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/tree.css" />
+</head>
+<body>
+  <!-- HERO / APP BAR -->
+  <header class="app-hero">
+    <div class="hero-content">
+      <div class="hero-crest">
+        <img src="/assets/crest.svg" alt="Mawela family crest" class="crest-icon" />
+        <div>
+          <h1 class="hero-title">The Mawela<br />Digital Tapestry</h1>
+          <p class="hero-subtitle">A Mobile-First Heritage &amp; Reunion Portal</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <div class="dashboard-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="column">
+        <!-- MEMBER DIRECTORY -->
+        <section class="card">
+          <div class="card-padded">
+            <div class="card-header">
+              <h2>Member Directory</h2>
+              <span class="pill-badge">Faces &amp; Stories</span>
+            </div>
+
+            <div id="member-profile" class="profile-card">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="mt-6">
+              <p class="text-eyebrow">Background &amp; Lineage</p>
+              <p class="text-caption">
+                Filterable details by generation and city. Click a lineage node to explore connections.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- LINEAGE LOCATOR -->
+        <section class="card">
+          <div class="card-padded">
+            <div class="card-header">
+              <h2>The Lineage Locator</h2>
+              <span class="pill-badge">Common Ancestor</span>
+            </div>
+            <p class="text-caption mb-4" id="lineage-message">
+              You and [Relative] are linked through [Ancestor Name].
+            </p>
+
+            <div class="tree-container">
+              <svg id="lineage-tree" class="tree-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" aria-label="Lineage tree visualization">
+                <!-- Rendered by tree.js -->
+              </svg>
+            </div>
+
+            <div class="flex-between mt-4">
+              <button class="btn btn-sm btn-secondary" id="explore-lineage-btn">Explore Lineage</button>
+              <span class="text-caption">Tap a node to view details</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="column">
+        <!-- REUNION HUB -->
+        <section class="card">
+          <div class="card-padded">
+            <div class="card-header">
+              <h2>Reunion Hub</h2>
+              <span class="pill-badge">Past &amp; Future</span>
+            </div>
+
+            <div id="event-list" class="event-list">
+              <!-- Rendered by events.js -->
+            </div>
+
+            <div class="mt-6 flex-between">
+              <button class="btn btn-sm" id="calendar-btn">Add to Calendar (.ics)</button>
+              <button class="btn btn-sm btn-secondary" id="whatsapp-btn">Share to WhatsApp</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DATA DNA -->
+        <section class="card data-card">
+          <div class="card-padded">
+            <div class="card-header">
+              <h2>Data DNA</h2>
+              <span class="pill-badge badge-brown">Structured</span>
+            </div>
+            <p class="text-caption mb-4">
+              Structured data automatically paints the visual interface. Update the text file, and the site updates itself.
+            </p>
+
+            <div class="data-snippet" id="data-preview">
+              <!-- Rendered by data.js -->
+            </div>
+
+            <div class="mt-4 flex-between" id="data-member-preview">
+              <!-- Rendered by data.js -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- THREE PILLARS -->
+    <div class="card pillars-card mt-6">
+      <div class="card-padded pillars-grid">
+        <div>
+          <p class="text-eyebrow">Identity</p>
+          <p class="pillar-title">Who are you?</p>
+          <p class="text-caption">Generation, household, branch.</p>
+        </div>
+        <div>
+          <p class="text-eyebrow">Background</p>
+          <p class="pillar-title">What&rsquo;s your background?</p>
+          <p class="text-caption">Personal story, hometown, skills.</p>
+        </div>
+        <div>
+          <p class="text-eyebrow">Lineage</p>
+          <p class="pillar-title">Where&rsquo;s your lineage?</p>
+          <p class="text-caption">Parents, grandparents, clan roots.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2025 The Mawela Digital Tapestry · Preserving our legacy, one connection at a time.</p>
+    <p class="footer-sub">Repository: mawela-family-site/ · Built with semantic HTML, CSS, and Vanilla JS</p>
+  </footer>
+
+  <!-- Scripts (defer for performance) -->
+  <script src="/js/data.js" defer></script>
+  <script src="/js/tree.js" defer></script>
+  <script src="/js/events.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
