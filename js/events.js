@@ -13,6 +13,9 @@
       // Determine styling for past vs upcoming events
       const dateStyle = ev.upcoming ? '' : 'style="background: var(--wood-brown);"';
       
+      // Only render the badge if it actually exists in the data
+      const badgeHTML = ev.badge ? `<span class="event-badge">${ev.badge}</span>` : '';
+      
       return `
         <div class="event-item">
           <div class="event-date" ${dateStyle}>
@@ -23,7 +26,7 @@
             <div class="event-title">${ev.title}</div>
             <div class="event-desc">${ev.description}</div>
           </div>
-          ${ev.upcoming ? `<span class="event-badge">${ev.badge}</span>` : ''}
+          ${badgeHTML}
         </div>
       `;
     }).join('');

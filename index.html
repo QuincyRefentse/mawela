@@ -35,22 +35,18 @@
   </header>
 
   <main class="app-container">
+    
+    <!-- TOP SECTION: DIRECTORY & EVENTS -->
     <div class="dashboard-grid">
-
       <!-- LEFT COLUMN -->
       <div class="column">
-        <!-- MEMBER DIRECTORY -->
         <section class="card">
           <div class="card-padded">
             <div class="card-header">
               <h2>Member Directory</h2>
               <span class="pill-badge">Faces &amp; Stories</span>
             </div>
-
-            <div id="member-profile" class="profile-card">
-              <!-- Rendered by JS -->
-            </div>
-
+            <div id="member-profile" class="profile-card"></div>
             <div class="mt-6">
               <p class="text-eyebrow">Background &amp; Lineage</p>
               <p class="text-caption">
@@ -59,75 +55,57 @@
             </div>
           </div>
         </section>
-
-        <!-- LINEAGE LOCATOR -->
-        <section class="card">
-          <div class="card-padded">
-            <div class="card-header">
-              <h2>The Lineage Locator</h2>
-              <span class="pill-badge">Common Ancestor</span>
-            </div>
-            <p class="text-caption mb-4" id="lineage-message">
-              You and [Relative] are linked through [Ancestor Name].
-            </p>
-
-            <div class="tree-container">
-              <svg id="lineage-tree" class="tree-svg" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" aria-label="Lineage tree visualization">
-                <!-- Rendered by tree.js -->
-              </svg>
-            </div>
-
-            <div class="flex-between mt-4">
-              <button class="btn btn-sm btn-secondary" id="explore-lineage-btn">Explore Lineage</button>
-              <span class="text-caption">Tap a node to view details</span>
-            </div>
-          </div>
-        </section>
       </div>
 
       <!-- RIGHT COLUMN -->
       <div class="column">
-        <!-- REUNION HUB -->
         <section class="card">
           <div class="card-padded">
             <div class="card-header">
               <h2>Reunion Hub</h2>
               <span class="pill-badge">Past &amp; Future</span>
             </div>
-
-            <div id="event-list" class="event-list">
-              <!-- Rendered by events.js -->
-            </div>
-
+            <div id="event-list" class="event-list"></div>
             <div class="mt-6 flex-between">
               <button class="btn btn-sm" id="calendar-btn">Add to Calendar (.ics)</button>
               <button class="btn btn-sm btn-secondary" id="whatsapp-btn">Share to WhatsApp</button>
             </div>
           </div>
         </section>
-
-        <!-- DATA DNA -->
-        <section class="card data-card">
-          <div class="card-padded">
-            <div class="card-header">
-              <h2>Data DNA</h2>
-              <span class="pill-badge badge-brown">Structured</span>
-            </div>
-            <p class="text-caption mb-4">
-              Structured data automatically paints the visual interface. Update the text file, and the site updates itself.
-            </p>
-
-            <div class="data-snippet" id="data-preview">
-              <!-- Rendered by data.js -->
-            </div>
-
-            <div class="mt-4 flex-between" id="data-member-preview">
-              <!-- Rendered by data.js -->
-            </div>
-          </div>
-        </section>
       </div>
     </div>
+
+    <!-- FULL WIDTH FAMILY TREE SECTION -->
+    <section class="card mt-6">
+      <div class="card-padded">
+        <div class="card-header">
+          <h2>Our Family Tree</h2>
+          <span class="pill-badge">Interactive Lineage</span>
+        </div>
+        <p class="text-caption mb-4">
+          Drag the cards to explore connections. Scroll to see more generations. Use the controls to zoom in and out.
+        </p>
+
+        <!-- NEW CLEAN TOOLBAR -->
+        <div class="tree-toolbar">
+          <button class="btn btn-sm btn-secondary" id="zoom-out-btn" aria-label="Zoom Out">−</button>
+          <span class="zoom-level" id="zoom-level-display">100%</span>
+          <button class="btn btn-sm btn-secondary" id="zoom-in-btn" aria-label="Zoom In">+</button>
+          <div style="flex-grow: 1;"></div>
+          <button class="btn btn-sm btn-secondary" id="reset-tree-btn">Reset Layout</button>
+        </div>
+
+        <!-- The Scrollable Workspace -->
+        <div id="family-tree-root" class="tree-workspace">
+          <!-- The Zoomable Canvas -->
+          <div id="tree-canvas-wrapper">
+            <!-- SVG Layer for Lines -->
+            <svg id="tree-lines" class="tree-lines-svg"></svg>
+            <!-- Draggable Nodes appended here by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- THREE PILLARS -->
     <div class="card pillars-card mt-6">
@@ -156,7 +134,26 @@
     <p class="footer-sub">Repository: mawela-family-site/ · Built with semantic HTML, CSS, and Vanilla JS</p>
   </footer>
 
-  <!-- Scripts (defer for performance) -->
+  <!-- MODAL FOR MORE INFO -->
+  <div id="profile-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-header">
+        <div id="modal-avatar-container"></div>
+        <div class="modal-title">
+          <h3 id="modal-name">Name</h3>
+          <span id="modal-branch" class="branch-tag">Branch</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p><strong>Status:</strong> <span id="modal-status"></span></p>
+        <p><strong>Location:</strong> <span id="modal-location"></span></p>
+        <p><strong>Bio:</strong> <span id="modal-bio"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
   <script src="/js/data.js" defer></script>
   <script src="/js/tree.js" defer></script>
   <script src="/js/events.js" defer></script>

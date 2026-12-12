@@ -1,128 +1,191 @@
-/* =========================================================
-   The Mawela Digital Tapestry — Data Layer
-   Single source of truth. Update here to update the site.
-   ========================================================= */
-
 window.MAWELA_DATA = {
   family: {
     name: 'Mawela',
     tagline: 'Rooted in Strength, Growing Together.',
-    crest: '/assets/crest.svg',
   },
 
   members: [
+    // --- GENERATION 1: The Roots ---
+    {
+      id: 'M00',
+      fullName: 'Shadrack Mawela',
+      generation: 1,
+      status: 'Great-Great-Grandfather',
+      branch: 'Root',
+      photo: '',
+      bio: 'Patriarch of the Mawela roots.',
+      location: 'Hammanskraal',
+    },
     {
       id: 'M01',
-      fullName: 'Elias Mawela',
-      generation: 2,
-      parentIds: ['M00'],
-      branch: 'Northern',
-      whoAreYou: 'The family patriarch, keeper of the old stories.',
-      photo: '/src/members/elias-mawela.webp',
-      bio: 'Born in the highlands, Elias has spent his life gathering the family’s oral history and preserving the Mawela legacy for future generations.',
-      occupation: 'Historian & Elder',
-      location: 'Northern Highlands',
+      fullName: 'Francinah Mawela',
+      generation: 1,
+      status: 'Great-Great-Grandmother',
+      branch: 'Root',
+      photo: '',
+      bio: 'Matriarch of the Mawela roots.',
+      location: 'Hammanskraal',
     },
+
+    // --- GENERATION 2 ---
     {
       id: 'M02',
-      fullName: 'Elara Vance',
-      generation: 3,
-      parentIds: ['M10', 'M11'],
-      branch: 'Silverwood',
-      whoAreYou: '3rd Generation, living in Seattle, WA.',
-      photo: '/src/members/elara-vance.webp',
-      bio: 'Passionate about family history and digital archiving. UX Designer by trade. Fun fact: Climbed Kilimanjaro in 2022.',
-      occupation: 'UX Designer',
-      location: 'Seattle, WA',
+      fullName: 'Zachariah Mawela',
+      generation: 2,
+      status: 'Grandfather',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Son of Shadrack and Francinah.',
+      location: 'Hammanskraal',
     },
     {
-      id: 'M10',
-      fullName: 'Arthur Vance',
+      id: 'M03',
+      fullName: 'Mariah Mawela',
       generation: 2,
-      parentIds: ['M01'],
-      branch: 'Silverwood',
-      whoAreYou: 'Eldest son of Elias; steward of the Silverwood branch.',
-      photo: '/src/members/arthur-vance.webp',
-      bio: 'Retired teacher, lifelong learner, and the family’s unofficial photographer.',
-      occupation: 'Educator (Retired)',
-      location: 'Silverwood',
+      status: 'Grandmother',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Wife to Zachariah.',
+      location: 'Hammanskraal',
+    },
+    {
+      id: 'M04',
+      fullName: 'Balesang Mawela',
+      generation: 2,
+      status: 'Grandmother',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Daughter of Francinah Mawela. Mother to Carone Makonupi Morake.',
+      location: 'Hammanskraal',
+    },
+
+    // --- GENERATION 3 ---
+    {
+      id: 'M10',
+      fullName: 'Ennie Mmabone Mawela',
+      nickname: 'Mmabz',
+      generation: 3,
+      status: 'Aunt',
+      branch: 'Mawela',
+      photo: 'https://drive.google.com/thumbnail?id=1oKaSSFoYnE-AUnyVmwdlGgJ1j6DW-sZD&sz=w400',
+      bio: '4th daughter of Zachariah and Mariah Mawela.',
+      location: 'Pretoria',
     },
     {
       id: 'M11',
-      fullName: 'Clara Vance',
-      generation: 2,
-      parentIds: ['M01'],
-      branch: 'Silverwood',
-      whoAreYou: 'Matriarch of the Silverwood household.',
-      photo: '/src/members/clara-vance.webp',
-      bio: 'Keeper of recipes, songs, and the warmth that binds the family together.',
-      occupation: 'Community Leader',
-      location: 'Silverwood',
+      fullName: 'Mmapula Mawela (Ratsoma)',
+      generation: 3,
+      status: 'Mother / Aunt',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Daughter of Johanna Magoshi (Mawela) and granddaughter of Francina Mawela.',
+      location: 'Pretoria',
     },
+    {
+      id: 'M12',
+      fullName: 'Nkele Mawela',
+      generation: 3,
+      status: 'Aunt',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Grandmother to Kamogelo.',
+      location: 'Soweto',
+    },
+    {
+      id: 'M13',
+      fullName: 'Carone Makonupi Morake',
+      generation: 3,
+      status: 'Mother',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Daughter of Balesang Mawela. Mother to Refents Moeng.',
+      location: 'Johannesburg',
+    },
+
+    // --- GENERATION 4 ---
+    {
+      id: 'M20',
+      fullName: 'Molebogeng Shadrack Ratsoma',
+      nickname: 'Shati',
+      generation: 4,
+      status: 'Cousin',
+      branch: 'Ratsoma',
+      photo: 'https://drive.google.com/thumbnail?id=1luiupxBpLGdPhSxuD30aEyvON7wUdwq7&sz=w400',
+      bio: 'Second born of Mmapula Mawela. Stand-up comedian and MC.',
+      location: 'Pretoria',
+    },
+    {
+      id: 'M21',
+      fullName: 'Tshegofatso Ratsoma',
+      nickname: 'Tshego',
+      generation: 4,
+      status: 'Cousin',
+      branch: 'Ratsoma',
+      photo: '',
+      bio: 'Energetic, loves life and family. Travels a lot.',
+      location: 'Pretoria',
+    },
+    {
+      id: 'M22',
+      fullName: 'Kamogelo Mawela',
+      generation: 4,
+      status: 'Cousin',
+      branch: 'Mawela',
+      photo: 'https://drive.google.com/thumbnail?id=1fq_Z6BMGXAjSPCI8qCmZ2dxA0B2bHpZb&sz=w400',
+      bio: '21-year-old BCom student. Lash tech, tennis player, and public speaker.',
+      location: 'Soweto',
+    },
+    {
+      id: 'M23',
+      fullName: 'Refents Moeng',
+      generation: 4,
+      status: 'Cousin',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Son of Carone Makonupi Morake. Grandson of Balesang Mawela.',
+      location: 'Johannesburg',
+    }
   ],
 
-  // Featured profile shown in the Member Directory card
-  featuredMemberId: 'M02',
+  // Explicit connection mapping (Parent -> Child)
+  connections: [
+    // Gen 1 -> Gen 2
+    { from: 'M00', to: 'M02' }, // Shadrack -> Zachariah
+    { from: 'M01', to: 'M02' }, // Francinah -> Zachariah
+    { from: 'M01', to: 'M04' }, // Francinah -> Balesang
+    
+    // Gen 2 -> Gen 3
+    { from: 'M02', to: 'M10' }, // Zachariah -> Ennie
+    { from: 'M02', to: 'M11' }, // Zachariah -> Mmapula
+    { from: 'M04', to: 'M13' }, // Balesang -> Carone
+    { from: 'M12', to: 'M22' }, // Nkele -> Kamogelo (Connecting Kamogelo to the tree)
+    
+    // Gen 3 -> Gen 4
+    { from: 'M10', to: 'M20' }, // Ennie -> Shati
+    { from: 'M11', to: 'M21' }, // Mmapula -> Tshego
+    { from: 'M13', to: 'M23' }  // Carone -> Refents
+  ],
 
-  // Lineage graph nodes (for the Lineage Locator)
-  lineage: {
-    nodeA: 'Elara Vance',
-    nodeB: 'Arthur Vance',
-    commonAncestor: 'Elias Mawela',
-    message: 'You and Arthur Vance are linked through Elias Mawela.',
-    nodes: [
-      { id: 'A', label: 'Node A (User A)', x: 150, y: 230, r: 22, filled: true },
-      { id: 'B', label: 'Node B (User B)', x: 450, y: 230, r: 22, filled: true },
-      { id: 'I1', label: '', x: 220, y: 160, r: 16, filled: false },
-      { id: 'I2', label: '', x: 380, y: 160, r: 16, filled: false },
-      { id: 'C', label: 'Common Ancestor', x: 300, y: 110, r: 26, filled: true, isAncestor: true },
-    ],
-    path: 'M150 230 L220 160 L300 110 L380 160 L450 230',
-    rings: [120, 170, 220],
-  },
-
-  // Events for the Reunion Hub
+  // Events data
   events: [
     {
       id: 'E1',
-      date: '2024-08-15',
+      date: '2026-08-15',
       day: '15',
       month: 'AUG',
-      title: 'Upcoming Gathering',
+      title: 'Upcoming Family Reunion',
       description: 'Grand Lake Lodge, CO · 10:00 AM – 6:00 PM',
       badge: 'RSVP',
       upcoming: true,
-      image: '/src/events/reunion-2019.webp',
     },
     {
       id: 'E2',
-      date: '2023-07-23',
+      date: '2025-07-23',
       day: '23',
       month: 'JUL',
-      title: '50th Anniversary – John & Mary',
-      description: 'Golden Jubilee celebration at the homestead.',
-      image: '/src/events/reunion-2023.webp',
+      title: 'Heritage Day Celebration',
+      description: 'Celebrating our roots and sharing family stories.',
       badge: 'Milestone',
-    },
-    {
-      id: 'E3',
-      date: '2021-05-12',
-      day: '12',
-      month: 'MAY',
-      title: 'Memorial – Grandpa Robert',
-      description: 'Remembering his life and legacy.',
-      image: '/src/events/reunion-2021.webp',
-      badge: 'Memorial',
-    },
-    {
-      id: 'E4',
-      date: '2019-09-07',
-      day: '07',
-      month: 'SEP',
-      title: 'Family Reunion – The Great Smokies',
-      description: 'Over 100 attendees, hiking, and storytelling.',
-      image: '/src/events/reunion-2019.webp',
-      badge: 'Reunion',
-    },
+    }
   ],
 };
