@@ -35,7 +35,7 @@ window.MAWELA_DATA = {
       status: 'Grandfather',
       branch: 'Mawela',
       photo: '',
-      bio: 'Son of Shadrack and Francinah.',
+      bio: 'Son of Shadrack and Francinah. Father of Ennie and Mmapula.',
       location: 'Hammanskraal',
     },
     {
@@ -45,7 +45,7 @@ window.MAWELA_DATA = {
       status: 'Grandmother',
       branch: 'Mawela',
       photo: '',
-      bio: 'Wife to Zachariah.',
+      bio: 'Wife to Zachariah. Mother of Ennie and Mmapula.',
       location: 'Hammanskraal',
     },
     {
@@ -57,6 +57,16 @@ window.MAWELA_DATA = {
       photo: '',
       bio: 'Daughter of Francinah Mawela. Mother to Carone Makonupi Morake.',
       location: 'Hammanskraal',
+    },
+    {
+      id: 'M05',
+      fullName: 'Johanna Magoshi (Mawela)',
+      generation: 2,
+      status: 'Grandmother',
+      branch: 'Mawela',
+      photo: '',
+      bio: 'Daughter of Francina Mawela. Mother to Mmapula Mawela (Ratsoma).',
+      location: 'Soweto',
     },
 
     // --- GENERATION 3 ---
@@ -78,7 +88,7 @@ window.MAWELA_DATA = {
       status: 'Mother / Aunt',
       branch: 'Mawela',
       photo: '',
-      bio: 'Daughter of Johanna Magoshi (Mawela) and granddaughter of Francina Mawela.',
+      bio: 'Daughter of Johanna Magoshi (Mawela) and granddaughter of Francina Mawela. Mother to Shadrack and Tshegofatso.',
       location: 'Pretoria',
     },
     {
@@ -111,7 +121,7 @@ window.MAWELA_DATA = {
       status: 'Cousin',
       branch: 'Ratsoma',
       photo: 'https://drive.google.com/thumbnail?id=1luiupxBpLGdPhSxuD30aEyvON7wUdwq7&sz=w400',
-      bio: 'Second born of Mmapula Mawela. Stand-up comedian and MC.',
+      bio: 'Second born of Mmapula Mawela. Stand-up comedian and MC. Son of Mmapula Ratsoma, second born after Kenneth Ratsoma.',
       location: 'Pretoria',
     },
     {
@@ -122,7 +132,7 @@ window.MAWELA_DATA = {
       status: 'Cousin',
       branch: 'Ratsoma',
       photo: '',
-      bio: 'Energetic, loves life and family. Travels a lot.',
+      bio: 'Energetic, loves life and family. Travels a lot. Child of Mmapula.',
       location: 'Pretoria',
     },
     {
@@ -132,7 +142,7 @@ window.MAWELA_DATA = {
       status: 'Cousin',
       branch: 'Mawela',
       photo: 'https://drive.google.com/thumbnail?id=1fq_Z6BMGXAjSPCI8qCmZ2dxA0B2bHpZb&sz=w400',
-      bio: '21-year-old BCom student. Lash tech, tennis player, and public speaker.',
+      bio: '21-year-old BCom student. Lash tech, tennis player, and public speaker. Grandchild of Nkele Mawela.',
       location: 'Soweto',
     },
     {
@@ -153,15 +163,16 @@ window.MAWELA_DATA = {
     { from: 'M00', to: 'M02' }, // Shadrack -> Zachariah
     { from: 'M01', to: 'M02' }, // Francinah -> Zachariah
     { from: 'M01', to: 'M04' }, // Francinah -> Balesang
+    { from: 'M01', to: 'M05' }, // Francinah -> Johanna
     
     // Gen 2 -> Gen 3
     { from: 'M02', to: 'M10' }, // Zachariah -> Ennie
-    { from: 'M02', to: 'M11' }, // Zachariah -> Mmapula
+    { from: 'M05', to: 'M11' }, // Johanna -> Mmapula
     { from: 'M04', to: 'M13' }, // Balesang -> Carone
-    { from: 'M12', to: 'M22' }, // Nkele -> Kamogelo (Connecting Kamogelo to the tree)
+    { from: 'M12', to: 'M22' }, // Nkele -> Kamogelo (Connecting Kamogelo)
     
     // Gen 3 -> Gen 4
-    { from: 'M10', to: 'M20' }, // Ennie -> Shati
+    { from: 'M11', to: 'M20' }, // Mmapula -> Shati
     { from: 'M11', to: 'M21' }, // Mmapula -> Tshego
     { from: 'M13', to: 'M23' }  // Carone -> Refents
   ],

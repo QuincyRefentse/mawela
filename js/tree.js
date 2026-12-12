@@ -1,5 +1,5 @@
 /* =========================================================
-   Draggable Interactive Family Tree with Zoom & Pan (Mobile Ready)
+   Draggable Interactive Family Tree with Zoom & Pan
    ========================================================= */
 
 (function () {
@@ -18,7 +18,7 @@
   let panX = 0;
   let panY = 0;
   const scaleStep = 0.1;
-  const minScale = 0.3; // Allow zooming out further on mobile
+  const minScale = 0.3;
   const maxScale = 2.0;
 
   // Dragging & Panning State
@@ -38,9 +38,9 @@
     drawLines();
     setupEvents();
     
-    // Center the tree initially on mobile so the user doesn't see empty space
+    // Center the tree initially on mobile
     if (window.innerWidth < 768) {
-      panX = -600; // Shift it left to center the main branch
+      panX = -600; 
       panY = -50;
     }
     
@@ -50,7 +50,7 @@
 
   function buildLayout() {
     const centerX = 1000; 
-    const yPositions = { 1: 80, 2: 400, 3: 720, 4: 1040 };
+    const yPositions = { 1: 80, 2: 350, 3: 650, 4: 950 };
 
     const generations = {};
     membersData.forEach(member => {
@@ -110,44 +110,91 @@
     });
   }
 
+  // NEW DRAWING LOGIC: Groups siblings and draws horizontal connecting bars
   function drawLines() {
     const svg = document.getElementById('tree-lines');
     svg.innerHTML = ''; 
 
+    // 1. Group children by their parent(s)
+    const families = {};
     connectionsData.forEach(conn => {
-      const fromNode = nodeElements[conn.from];
-      const toNode = nodeElements[conn.to];
-
-      if (fromNode && toNode) {
-        const fromX = parseFloat(fromNode.style.left) + (NODE_WIDTH / 2);
-        const fromY = parseFloat(fromNode.style.top) + 90; 
-        const toX = parseFloat(toNode.style.left) + (NODE_WIDTH / 2);
-        const toY = parseFloat(toNode.style.top) + 10; 
-
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const midY = fromY + ((toY - fromY) / 2);
-        const d = `M ${fromX} ${fromY} C ${fromX} ${midY}, ${toX} ${midY}, ${toX} ${toY}`;
-        
-        path.setAttribute('d', d);
-        path.setAttribute('class', 'tree-line');
-        
-        const circle1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle1.setAttribute('cx', fromX);
-        circle1.setAttribute('cy', fromY);
-        circle1.setAttribute('r', '4');
-        circle1.setAttribute('fill', '#C55A2E');
-        
-        const circle2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle2.setAttribute('cx', toX);
-        circle2.setAttribute('cy', toY);
-        circle2.setAttribute('r', '4');
-        circle2.setAttribute('fill', '#C55A2E');
-
-        svg.appendChild(path);
-        svg.appendChild(circle1);
-        svg.appendChild(circle2);
-      }
+      if (!families[conn.from]) families[conn.from] = [];
+      families[conn.from].push(conn.to);
     });
+
+    // 2. Draw the family trees
+    for (const parentId in families) {
+      const parentNode = nodeElements[parentId];
+      if (!parentNode) continue;
+
+      const childIds = families[parentId];
+      const validChildren = childIds.filter(id => nodeElements[id]);
+      if (validChildren.length === 0) continue;
+
+      const parentX = parseFloat(parentNode.style.left) + (NODE_WIDTH / 2);
+      const parentY = parseFloat(parentNode.style.top) + 110; // Bottom of parent photo
+
+      // If only one child, draw a straight line
+      if (validChildren.length === 1) {
+        const childNode = nodeElements[validChildren[0]];
+        const childX = parseFloat(childNode.style.left) + (NODE_WIDTH / 2);
+        const childY = parseFloat(childNode.style.top) + 10;
+
+        const midY = parentY + ((childY - parentY) / 2);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${parentX} ${parentY} C ${parentX} ${midY}, ${childX} ${midY}, ${childX} ${childY}`);
+        path.setAttribute('class', 'tree-line');
+        svg.appendChild(path);
+      } 
+      // If multiple children, draw the horizontal sibling bar
+      else {
+        let minChildX = Infinity;
+        let maxChildX = -Infinity;
+        const childY = parseFloat(nodeElements[validChildren[0]].style.top) + 10;
+        
+        // Find the leftmost and rightmost child X coordinates
+        validChildren.forEach(id => {
+          const childX = parseFloat(nodeElements[id].style.left) + (NODE_WIDTH / 2);
+          if (childX < minChildX) minChildX = childX;
+          if (childX > maxChildX) maxChildX = childX;
+        });
+
+        // The middle Y where the horizontal bar will sit
+        const barY = parentY + 40; 
+
+        // A. Draw the vertical drop from the parent to the horizontal bar
+        const pathParent = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathParent.setAttribute('d', `M ${parentX} ${parentY} L ${parentX} ${barY}`);
+        pathParent.setAttribute('class', 'tree-line');
+        svg.appendChild(pathParent);
+
+        // B. Draw the horizontal bar connecting the siblings
+        const pathBar = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathBar.setAttribute('d', `M ${minChildX} ${barY} L ${maxChildX} ${barY}`);
+        pathBar.setAttribute('class', 'tree-line');
+        svg.appendChild(pathBar);
+
+        // C. Draw the vertical drops from the bar to each child
+        validChildren.forEach(id => {
+          const childNode = nodeElements[id];
+          const childX = parseFloat(childNode.style.left) + (NODE_WIDTH / 2);
+          const childY = parseFloat(childNode.style.top) + 10;
+
+          const pathChild = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          pathChild.setAttribute('d', `M ${childX} ${barY} L ${childX} ${childY}`);
+          pathChild.setAttribute('class', 'tree-line');
+          svg.appendChild(pathChild);
+        });
+      }
+
+      // Add the connection dot at the parent
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', parentX);
+      circle.setAttribute('cy', parentY);
+      circle.setAttribute('r', '4');
+      circle.setAttribute('fill', '#C55A2E');
+      svg.appendChild(circle);
+    }
   }
 
   function updateCanvasTransform() {
@@ -167,7 +214,6 @@
     const workspace = document.getElementById('family-tree-root');
     const rect = workspace.getBoundingClientRect();
 
-    // If no origin is provided (e.g., from a button click), zoom to center of screen
     const mouseX = originX ? originX - rect.left : rect.width / 2;
     const mouseY = originY ? originY - rect.top : rect.height / 2;
 
@@ -195,14 +241,16 @@
     let isPinching = false;
 
     workspace.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.draggable-node')) return;
+      
       if (e.touches.length === 2) {
         isPinching = true;
-        isPanning = false; // Disable single-finger panning while pinching
+        isPanning = false; 
         lastTouchDistance = Math.hypot(
           e.touches[0].clientX - e.touches[1].clientX,
           e.touches[0].clientY - e.touches[1].clientY
         );
-      } else if (e.touches.length === 1 && !e.target.closest('.draggable-node')) {
+      } else if (e.touches.length === 1) {
         isPanning = true;
         lastTouchX = e.touches[0].clientX;
         lastTouchY = e.touches[0].clientY;
@@ -211,21 +259,20 @@
 
     workspace.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2 && isPinching) {
-        e.preventDefault(); // Stop page from scrolling while pinching
+        e.preventDefault();
         const dist = Math.hypot(
           e.touches[0].clientX - e.touches[1].clientX,
           e.touches[0].clientY - e.touches[1].clientY
         );
         const delta = dist > lastTouchDistance ? scaleStep : -scaleStep;
         
-        // Zoom towards the center of the pinch
         const centerX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
         const centerY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
         applyZoom(delta, centerX, centerY);
         
         lastTouchDistance = dist;
       } else if (e.touches.length === 1 && isPanning) {
-        e.preventDefault(); // Stop page scroll
+        e.preventDefault();
         const dx = e.touches[0].clientX - lastTouchX;
         const dy = e.touches[0].clientY - lastTouchY;
         
