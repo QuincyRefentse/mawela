@@ -1,5 +1,5 @@
 /* =========================================================
-   Draggable Interactive Family Tree with Zoom & Pan
+   Draggable Interactive Family Tree with Zoom & Pan (Mobile Ready)
    ========================================================= */
 
 (function () {
@@ -18,16 +18,14 @@
   let panX = 0;
   let panY = 0;
   const scaleStep = 0.1;
-  const minScale = 0.4;
+  const minScale = 0.3; // Allow zooming out further on mobile
   const maxScale = 2.0;
 
-  // Dragging State
+  // Dragging & Panning State
   let draggedNode = null;
+  let isPanning = false;
   let startMouseX = 0, startMouseY = 0;
   let startNodeX = 0, startNodeY = 0;
-
-  // Panning State
-  let isPanning = false;
   let panStartX = 0, panStartY = 0;
 
   function init() {
@@ -39,6 +37,13 @@
     renderNodes();
     drawLines();
     setupEvents();
+    
+    // Center the tree initially on mobile so the user doesn't see empty space
+    if (window.innerWidth < 768) {
+      panX = -600; // Shift it left to center the main branch
+      panY = -50;
+    }
+    
     updateCanvasTransform();
     updateZoomDisplay();
   }
@@ -114,16 +119,13 @@
       const toNode = nodeElements[conn.to];
 
       if (fromNode && toNode) {
-        // CRITICAL FIX: Use parseFloat(style.left) instead of offsetLeft for accuracy during zoom
         const fromX = parseFloat(fromNode.style.left) + (NODE_WIDTH / 2);
         const fromY = parseFloat(fromNode.style.top) + 90; 
-        
         const toX = parseFloat(toNode.style.left) + (NODE_WIDTH / 2);
         const toY = parseFloat(toNode.style.top) + 10; 
 
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         const midY = fromY + ((toY - fromY) / 2);
-        
         const d = `M ${fromX} ${fromY} C ${fromX} ${midY}, ${toX} ${midY}, ${toX} ${toY}`;
         
         path.setAttribute('d', d);
@@ -150,7 +152,6 @@
 
   function updateCanvasTransform() {
     const wrapper = document.getElementById('tree-canvas-wrapper');
-    // Apply both pan and scale to the wrapper
     wrapper.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${currentScale})`;
   }
 
@@ -166,10 +167,10 @@
     const workspace = document.getElementById('family-tree-root');
     const rect = workspace.getBoundingClientRect();
 
-    const mouseX = originX - rect.left;
-    const mouseY = originY - rect.top;
+    // If no origin is provided (e.g., from a button click), zoom to center of screen
+    const mouseX = originX ? originX - rect.left : rect.width / 2;
+    const mouseY = originY ? originY - rect.top : rect.height / 2;
 
-    // Math to keep the mouse pointer exactly where it is while zooming
     panX = mouseX - (mouseX - panX) * (newScale / currentScale);
     panY = mouseY - (mouseY - panY) * (newScale / currentScale);
 
@@ -181,39 +182,75 @@
   function setupEvents() {
     const workspace = document.getElementById('family-tree-root');
 
-    // 1. ZOOM: Mouse Wheel
+    // --- ZOOM: Mouse Wheel ---
     workspace.addEventListener('wheel', (e) => {
       e.preventDefault();
       const delta = e.deltaY > 0 ? -scaleStep : scaleStep;
       applyZoom(delta, e.clientX, e.clientY);
     }, { passive: false });
 
-    // 2. ZOOM: Pinch (Touch)
+    // --- ZOOM & PAN: Touch ---
     let lastTouchDistance = 0;
-    workspace.addEventListener('touchmove', (e) => {
+    let lastTouchX = 0, lastTouchY = 0;
+    let isPinching = false;
+
+    workspace.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
-        e.preventDefault(); 
+        isPinching = true;
+        isPanning = false; // Disable single-finger panning while pinching
+        lastTouchDistance = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+      } else if (e.touches.length === 1 && !e.target.closest('.draggable-node')) {
+        isPanning = true;
+        lastTouchX = e.touches[0].clientX;
+        lastTouchY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    workspace.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && isPinching) {
+        e.preventDefault(); // Stop page from scrolling while pinching
         const dist = Math.hypot(
           e.touches[0].clientX - e.touches[1].clientX,
           e.touches[0].clientY - e.touches[1].clientY
         );
-        if (lastTouchDistance > 0) {
-          const delta = dist > lastTouchDistance ? scaleStep : -scaleStep;
-          applyZoom(delta);
-        }
+        const delta = dist > lastTouchDistance ? scaleStep : -scaleStep;
+        
+        // Zoom towards the center of the pinch
+        const centerX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const centerY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        applyZoom(delta, centerX, centerY);
+        
         lastTouchDistance = dist;
+      } else if (e.touches.length === 1 && isPanning) {
+        e.preventDefault(); // Stop page scroll
+        const dx = e.touches[0].clientX - lastTouchX;
+        const dy = e.touches[0].clientY - lastTouchY;
+        
+        panX += dx;
+        panY += dy;
+        updateCanvasTransform();
+        
+        lastTouchX = e.touches[0].clientX;
+        lastTouchY = e.touches[0].clientY;
       }
     }, { passive: false });
-    workspace.addEventListener('touchend', () => { lastTouchDistance = 0; });
 
-    // 3. BUTTONS
-    document.getElementById('zoom-in-btn').addEventListener('click', () => applyZoom(scaleStep, workspace.offsetWidth/2, workspace.offsetHeight/2));
-    document.getElementById('zoom-out-btn').addEventListener('click', () => applyZoom(-scaleStep, workspace.offsetWidth/2, workspace.offsetHeight/2));
+    workspace.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) isPinching = false;
+      if (e.touches.length === 0) isPanning = false;
+    });
+
+    // --- BUTTONS ---
+    document.getElementById('zoom-in-btn').addEventListener('click', () => applyZoom(scaleStep));
+    document.getElementById('zoom-out-btn').addEventListener('click', () => applyZoom(-scaleStep));
     
     document.getElementById('reset-tree-btn').addEventListener('click', () => {
       currentScale = 1;
-      panX = 0;
-      panY = 0;
+      panX = window.innerWidth < 768 ? -600 : 0;
+      panY = window.innerWidth < 768 ? -50 : 0;
       updateCanvasTransform();
       updateZoomDisplay();
 
@@ -227,34 +264,13 @@
       drawLines(); 
     });
 
-    // 4. DRAG & DROP (Nodes)
-    document.querySelectorAll('.draggable-node').forEach(node => {
-      node.addEventListener('mousedown', dragStartNode);
-      node.addEventListener('touchstart', dragStartNode, { passive: false });
-    });
-
-    document.addEventListener('mousemove', dragNode);
-    document.addEventListener('touchmove', dragNode, { passive: false });
-
-    document.addEventListener('mouseup', dragEnd);
-    document.addEventListener('touchend', dragEnd);
-
-    // 5. PANNING (Background)
+    // --- MOUSE PANNING (Desktop) ---
     workspace.addEventListener('mousedown', (e) => {
       if (e.target.closest('.draggable-node')) return;
       isPanning = true;
       panStartX = e.clientX - panX;
       panStartY = e.clientY - panY;
     });
-
-    workspace.addEventListener('touchstart', (e) => {
-      if (e.target.closest('.draggable-node')) return;
-      if (e.touches.length === 1) {
-        isPanning = true;
-        panStartX = e.touches[0].clientX - panX;
-        panStartY = e.touches[0].clientY - panY;
-      }
-    }, { passive: true });
 
     document.addEventListener('mousemove', (e) => {
       if (isPanning) {
@@ -264,19 +280,20 @@
       }
     });
 
-    document.addEventListener('touchmove', (e) => {
-      if (isPanning && e.touches.length === 1) {
-        panX = e.touches[0].clientX - panStartX;
-        panY = e.touches[0].clientY - panStartY;
-        updateCanvasTransform();
-      }
-    }, { passive: true });
-
     document.addEventListener('mouseup', () => isPanning = false);
-    document.addEventListener('touchend', () => isPanning = false);
+
+    // --- NODE DRAGGING ---
+    document.querySelectorAll('.draggable-node').forEach(node => {
+      node.addEventListener('mousedown', dragStartNode);
+      node.addEventListener('touchstart', dragStartNode, { passive: false });
+    });
+
+    document.addEventListener('mousemove', dragNode);
+    document.addEventListener('touchmove', dragNode, { passive: false });
+    document.addEventListener('mouseup', dragEnd);
+    document.addEventListener('touchend', dragEnd);
   }
 
-  // --- NODE DRAG LOGIC ---
   function getClientCoords(e) { return e.touches ? e.touches[0] : e; }
 
   function dragStartNode(e) {
@@ -290,10 +307,8 @@
     const clientCoords = getClientCoords(e);
     startMouseX = clientCoords.clientX;
     startMouseY = clientCoords.clientY;
-    
     startNodeX = parseFloat(draggedNode.style.left);
     startNodeY = parseFloat(draggedNode.style.top);
-    
     draggedNode.style.zIndex = 999;
   }
 
